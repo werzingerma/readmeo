@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect width="100" height="100" rx="20" fill="#161b22"/>
-  <text x="50" y="68" font-size="50" text-anchor="middle" fill="#58a6ff">R</text>
+  <path fill="#58a6ff" fill-rule="evenodd" d="M29 77V23h23c13 0 21 7 21 18 0 8-4 14-12 17l14 19H61L49 60h-8v17zm12-28h11c6 0 9-3 9-8s-3-8-9-8H41z"/>
 </svg>

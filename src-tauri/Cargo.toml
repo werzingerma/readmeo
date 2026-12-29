@@ -2,7 +2,9 @@
 name = "readmeo"
 version = "0.1.0"
 description = "A GitHub Profile README Builder"
-authors = ["you"]
+authors = ["werzingerma"]
+license = "MIT"
+repository = "https://github.com/werzingerma/readmeo"
 edition = "2021"
 
 [lib]

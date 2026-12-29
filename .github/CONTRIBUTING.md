@@ -5,7 +5,9 @@ PRs welcome! Bei größeren Änderungen bitte vorher ein Issue aufmachen.
 ## Setup
 
 ```bash
-npm install
+npm ci
+npm run check
+npm test
 npm run tauri dev
 ```
 

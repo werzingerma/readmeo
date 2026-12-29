@@ -1,61 +1,57 @@
-# readmeo
+# Readmeo
 
-Desktop-App zum Erstellen von GitHub Profile READMEs. Drag & Drop, Live-Preview, kein Account nötig.
+[![Windows-Build](https://github.com/werzingerma/readmeo/actions/workflows/build.yml/badge.svg)](https://github.com/werzingerma/readmeo/actions/workflows/build.yml)
 
-## Warum?
+Mit Readmeo baue ich meine GitHub-Profilseite aus einzelnen Blöcken zusammen. Die Vorschau zeigt sofort, wie sich eine Änderung auswirkt. Am Ende kopiere ich den Markdown-Text oder speichere ihn als `README.md`. Dafür brauche ich kein GitHub-Konto in der App.
 
-Wollte mein GitHub-Profil aufhübschen. Die ganzen Online-Generatoren waren entweder voll mit Werbung oder zu eingeschränkt. Also hab ich mir selbst was gebaut.
+![Readmeo mit Blockauswahl, Editor und Vorschau](.github/assets/screenshot.png)
 
-## Screenshot
+## Windows-Version ausprobieren
 
-![Screenshot](.github/assets/screenshot.png)
+Den Installer für Windows x64 gibt es im [Build-Verlauf](https://github.com/werzingerma/readmeo/actions/workflows/build.yml?query=branch%3Amain). Bei GitHub anmelden, einen erfolgreichen Lauf öffnen und unter **Artifacts** das Archiv **Readmeo-Windows-x64** herunterladen. Es enthält die Setup-Datei und ihre SHA-256-Prüfsumme.
 
-## Features
+Der Installer ist nicht digital signiert. Windows kann beim Start einen Warnhinweis anzeigen.
 
-- Drag & Drop Block-Editor
-- Live Markdown Preview
-- Verschiedene Blöcke: Header, About, Tech Stack, GitHub Stats, Social Links, etc.
-- Export als `.md`
-- Läuft komplett lokal
+## Vom ersten Block zur README
 
-## Installation
+1. Links **Header** auswählen und in der Mitte den Namen und die Kurzbeschreibung bearbeiten.
+2. Weitere Blöcke hinzufügen und per Drag & Drop anordnen. Zur Auswahl stehen About Me, Tech Stack, GitHub Stats, Social Links, Projects und Custom für eigenes Markdown.
+3. Rechts zwischen **Rendered** und **Raw** wechseln. Eingebettetes HTML erscheint in der Vorschau als Text und bleibt im Export erhalten.
+4. Über **Copy** den Text kopieren oder mit **Export .md** eine Datei speichern. In der Desktop-App öffnet sich ein Speicherdialog, im Browser startet ein Download.
 
-Download von den [Releases](https://github.com/werzingerma/readmeo/releases) (kommt bald).
+**Vor dem Schließen speichern.** Der Editor behält den Entwurf nur während der Sitzung. Undo und Redo fehlen noch. Der Text wird lokal verarbeitet. Externe Bilder wie Badges und GitHub-Statistiken lädt die Vorschau von den jeweiligen Anbietern.
 
-Oder selbst bauen:
+## Lokal entwickeln
 
-```bash
+Für das Frontend verwende ich Node.js 22.15 oder neuer und npm. Die Desktop-App benötigt zusätzlich Rust Stable und die [Tauri-Systemvoraussetzungen](https://v2.tauri.app/start/prerequisites/) für das jeweilige Betriebssystem.
+
+```sh
 git clone https://github.com/werzingerma/readmeo.git
 cd readmeo
-npm install
-npm run tauri build
+npm ci
+npm run dev
 ```
 
-Braucht Node.js 18+ und Rust 1.83+.
+`npm run dev` startet die Browser-Version unter `http://localhost:1420`. Für die Desktop-Version den Vite-Prozess vorher beenden und `npm run tauri dev` starten.
 
-## Known Issues
+## Tests und Build
 
-- [ ] Preview laggt manchmal bei vielen Blöcken
-- [ ] Undo/Redo fehlt komplett
-- [ ] Block-Reihenfolge wird nicht gespeichert zwischen Sessions
-
-## Was noch fehlt
-
-- Import von existierenden READMEs
-- Mehr Block-Typen (Spotify, WakaTime, etc.)
-- Themes
-
-## Dev
-
-```bash
-npm run dev          # Frontend im Browser
-npm run tauri dev    # Volle Desktop-App
+```sh
+npm run check
+npm test
+npm run build
 ```
 
-## Tech
+Die Tests prüfen unter anderem die Reihenfolge der Blöcke, die Markdown-Vorschau und den Export mit einem simulierten Tauri-Dialog.
 
-Svelte 5, Tauri 2, TypeScript
+Unter Windows lässt sich der Installer so bauen.
+
+```sh
+npm run tauri -- build --ci --bundles nsis -- --locked
+```
+
+Das Ergebnis liegt in `src-tauri/target/release/bundle/nsis/`. Der [Workflow](.github/workflows/build.yml) prüft das Frontend, kompiliert den Rust-Code, startet die Anwendung kurz und stellt den Installer mit Prüfsumme bereit.
 
 ## Lizenz
 
-MIT
+[MIT](LICENSE)

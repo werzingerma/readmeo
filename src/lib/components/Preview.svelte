@@ -1,53 +1,18 @@
 <script lang="ts">
   import { blocks } from "../stores/blocks";
+  import { renderMarkdown } from "../utils/preview";
   import { generateMarkdown } from "../utils/markdown";
 
   let markdown = $derived(generateMarkdown($blocks));
   let showRaw = $state(false);
-
-  // FIXME: this is pretty hacky, should probably use a real markdown parser
-  function renderMarkdown(md: string): string {
-    let html = md
-      // Headers
-      .replace(/^### (.*$)/gm, '<h3>$1</h3>')
-      .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-      .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-      // Bold
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      // Italic
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      // Code
-      .replace(/`(.*?)`/g, '<code>$1</code>')
-      // Links with images (badges)
-      .replace(/\[!\[(.*?)\]\((.*?)\)\]\((.*?)\)/g, '<a href="$3" target="_blank"><img src="$2" alt="$1" /></a>')
-      // Images
-      .replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" />')
-      // Links
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
-      // Lists
-      .replace(/^- (.*$)/gm, '<li>$1</li>')
-      // Paragraphs
-      .split('\n\n')
-      .map(p => {
-        if (p.startsWith('<h') || p.startsWith('<li') || p.includes('<img')) return p;
-        if (p.trim() === '') return '';
-        return `<p>${p}</p>`;
-      })
-      .join('\n');
-
-    // Wrap consecutive <li> in <ul>
-    html = html.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
-
-    return html;
-  }
 </script>
 
 <section class="preview">
   <div class="preview-header">
     <h2>Preview</h2>
     <div class="toggle">
-      <button class:active={!showRaw} onclick={() => showRaw = false}>Rendered</button>
-      <button class:active={showRaw} onclick={() => showRaw = true}>Raw</button>
+      <button class={{ active: !showRaw }} onclick={() => showRaw = false}>Rendered</button>
+      <button class={{ active: showRaw }} onclick={() => showRaw = true}>Raw</button>
     </div>
   </div>
 

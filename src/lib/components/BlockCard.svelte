@@ -39,7 +39,7 @@
   }
 </script>
 
-<div class="block-card" class:selected={isSelected}>
+<div class={["block-card", { selected: isSelected }]}>
   <div
     class="block-header"
     role="button"

@@ -3,8 +3,8 @@
   import BlockCard from "./BlockCard.svelte";
 
   // TODO: maybe use a proper dnd library, this is kinda janky on touch
-  let draggedIndex: number | null = null;
-  let dragOverIndex: number | null = null;
+  let draggedIndex = $state<number | null>(null);
+  let dragOverIndex = $state<number | null>(null);
 
   function handleDragStart(index: number) {
     draggedIndex = index;
@@ -48,9 +48,10 @@
     {:else}
       {#each $blocks as block, index (block.id)}
         <div
-          class="block-wrapper"
-          class:dragging={draggedIndex === index}
-          class:drag-over={dragOverIndex === index}
+          class={["block-wrapper", {
+            dragging: draggedIndex === index,
+            "drag-over": dragOverIndex === index,
+          }]}
           draggable="true"
           role="listitem"
           ondragstart={() => handleDragStart(index)}

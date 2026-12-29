@@ -1,35 +1,35 @@
 <script lang="ts">
   import { blocks } from "../stores/blocks";
   import { generateMarkdown } from "../utils/markdown";
-  import { save } from "@tauri-apps/plugin-dialog";
-  import { writeTextFile } from "@tauri-apps/plugin-fs";
+  import { exportMarkdown } from "../utils/export";
+
+  let status = $state("");
+  let saving = $state(false);
 
   async function handleExport() {
-    const markdown = generateMarkdown($blocks);
-
+    status = "";
+    saving = true;
     try {
-      const filePath = await save({
-        defaultPath: "README.md",
-        filters: [{ name: "Markdown", extensions: ["md"] }],
-      });
-
-      if (filePath) {
-        await writeTextFile(filePath, markdown);
-      }
-    } catch (e) {
-      // Fallback: copy to clipboard
-      await navigator.clipboard.writeText(markdown);
-      alert("Markdown copied to clipboard!");
+      status = await exportMarkdown(generateMarkdown($blocks));
+    } catch {
+      status = "Could not save. Try another location or use Copy.";
+    } finally {
+      saving = false;
     }
   }
 
-  function handleCopy() {
-    const markdown = generateMarkdown($blocks);
-    navigator.clipboard.writeText(markdown);
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(generateMarkdown($blocks));
+      status = "Copied to clipboard.";
+    } catch {
+      status = "Could not copy. Try Export .md instead.";
+    }
   }
 
   function handleNew() {
     if (confirm("Start fresh? This will clear all blocks.")) {
+      status = "";
       blocks.reset();
     }
   }
@@ -41,6 +41,7 @@
     <span class="logo-text">Readmeo</span>
   </div>
 
+  <span role="status">{status}</span>
   <div class="actions">
     <button class="btn" onclick={handleNew}>
       New
@@ -48,7 +49,7 @@
     <button class="btn" onclick={handleCopy}>
       Copy
     </button>
-    <button class="btn btn-primary" onclick={handleExport}>
+    <button class="btn btn-primary" disabled={saving} onclick={handleExport}>
       Export .md
     </button>
   </div>
